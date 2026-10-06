@@ -156,12 +156,15 @@ void CourseMenu()
                     System.Console.WriteLine($"{i + 1}. {allCourses[i]}");
                 }
                 string? chosenCourse = Console.ReadLine();
-                if (int.TryParse(chosenCourse, out int chosenNumber))
+                if (int.TryParse(chosenCourse, out int chosenNumber) && (chosenNumber - 1) < allCourses.Count && chosenNumber > 0)
                 {
-                    if ((chosenNumber - 1) < allCourses.Count && chosenNumber > 0)
-                    {
-                        SpecificCourseMenu(allCourses[chosenNumber - 1]);
-                    }
+                    SpecificCourseMenu(allCourses[chosenNumber - 1]);
+                }
+                else
+                {
+                    System.Console.WriteLine("Ogiltigt val.");
+                    System.Console.WriteLine("Tryck valfri tangent för att fortsätta...");
+                    Console.ReadKey();
                 }
                 break;
             case '0':
@@ -198,13 +201,14 @@ void SpecificCourseMenu(Course chosenCourse)
                 }
 
                 string? input = Console.ReadLine();
-                if (int.TryParse(input, out int chosenNumber))
+                if (int.TryParse(input, out int chosenNumber) && (chosenNumber - 1) < allStudents.Count && chosenNumber > 0)
                 {
-                    if ((chosenNumber - 1) < allStudents.Count && chosenNumber > 0)
-                    {
-                        Student chosenStudent = allStudents[chosenNumber - 1]; //Translates to student
-                        chosenCourse.Enroll(chosenStudent);
-                    }
+                    Student chosenStudent = allStudents[chosenNumber - 1]; //Translates to student
+                    chosenCourse.Enroll(chosenStudent);
+                }
+                else
+                {
+                    System.Console.WriteLine("Ogiltigt val.");
                 }
                 System.Console.WriteLine("Tryck valfri knapp för att fortsätta...");
                 Console.ReadKey();
@@ -214,12 +218,13 @@ void SpecificCourseMenu(Course chosenCourse)
                 chosenCourse.RollCall();
                 System.Console.WriteLine("Välj elev att ta bort från kursen " + chosenCourse + " genom att skriva elevens nummer och tryck på enter");
                 string? input2 = Console.ReadLine();
-                if (int.TryParse(input2, out int chosenNumber2))
+                if (int.TryParse(input2, out int chosenNumber2) && (chosenNumber2 - 1) < chosenCourse.StudentsList.Count && chosenNumber2 > 0)
                 {
-                    if ((chosenNumber2 - 1) < chosenCourse.StudentsList.Count && chosenNumber2 > 0)
-                    {
-                        chosenCourse.Remove(chosenCourse.StudentsList[chosenNumber2 - 1]);
-                    }
+                    chosenCourse.Remove(chosenCourse.StudentsList[chosenNumber2 - 1]);
+                }
+                else
+                {
+                    System.Console.WriteLine("Ogiltigt val.");
                 }
                 System.Console.WriteLine("Tryck valfri knapp för att fortsätta...");
                 Console.ReadKey();
@@ -269,12 +274,15 @@ void StudentMenu()
                     System.Console.WriteLine($"{i + 1}. {allStudents[i]}");
                 }
                 string? chosenStudent = Console.ReadLine();
-                if (int.TryParse(chosenStudent, out int chosenNumber))
+                if (int.TryParse(chosenStudent, out int chosenNumber) && (chosenNumber - 1) < allStudents.Count && chosenNumber > 0)
                 {
-                    if ((chosenNumber - 1) < allStudents.Count && chosenNumber > 0)
-                    {
-                        SpecificStudentMenu(allStudents[chosenNumber - 1]);
-                    }
+                    SpecificStudentMenu(allStudents[chosenNumber - 1]);
+                }
+                else
+                {
+                    System.Console.WriteLine("Ogiltigt val.");
+                    System.Console.WriteLine("Tryck valfri tangent för att fortsätta...");
+                    Console.ReadKey();
                 }
                 break;
             case '0':
@@ -308,14 +316,16 @@ void SpecificStudentMenu(Student chosenStudent)
                 }
 
                 string? input = Console.ReadLine();
-                if (int.TryParse(input, out int chosenNumber))
+                if (int.TryParse(input, out int chosenNumber) && (chosenNumber - 1) < allCourses.Count && chosenNumber > 0)
                 {
-                    if ((chosenNumber - 1) < allCourses.Count && chosenNumber > 0)
-                    {
-                        Course chosenCourse = allCourses[chosenNumber - 1]; //Translates to course
-                        chosenStudent.Join(chosenCourse);
-                    }
+                    Course chosenCourse = allCourses[chosenNumber - 1]; //Translates to course
+                    chosenStudent.Join(chosenCourse);
                 }
+                else
+                {
+                    System.Console.WriteLine("Ogiltigt val.");
+                }
+
                 System.Console.WriteLine("Tryck valfri knapp för att fortsätta...");
                 Console.ReadKey();
                 break;
@@ -324,12 +334,13 @@ void SpecificStudentMenu(Student chosenStudent)
                 chosenStudent.Schedule();
                 System.Console.WriteLine($"Välj kurs att ta bort {chosenStudent} från genom att skriva kursens nummer och tryck enter:");
                 string? input2 = Console.ReadLine();
-                if (int.TryParse(input2, out int chosenNumber3))
+                if (int.TryParse(input2, out int chosenNumber3) && (chosenNumber3 - 1) < chosenStudent.CoursesList.Count && chosenNumber3 > 0)
                 {
-                    if ((chosenNumber3 - 1) < chosenStudent.CoursesList.Count && chosenNumber3 > 0)
-                    {
-                        chosenStudent.Leave(chosenStudent.CoursesList[chosenNumber3 - 1]);
-                    }
+                    chosenStudent.Leave(chosenStudent.CoursesList[chosenNumber3 - 1]);
+                }
+                else
+                {
+                    System.Console.WriteLine("Ogiltigt val.");
                 }
                 System.Console.WriteLine("Tryck valfri knapp för att fortsätta...");
                 Console.ReadKey();
