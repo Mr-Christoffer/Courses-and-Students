@@ -1,3 +1,4 @@
+// Comment for comments sake
 class Course
 {
     public string Name = "";
@@ -45,6 +46,7 @@ class Course
             return;
         }
     }
+
 
     public void RollCall()
     {
